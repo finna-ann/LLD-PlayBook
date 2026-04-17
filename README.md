@@ -1,3 +1,8 @@
+SOLID Design Principles – Low Level Design (LLD)
+This repository contains detailed implementations and explanations of the SOLID design principles — a foundational set of five object-oriented design guidelines that help engineers write clean, maintainable, and scalable code.
+
+Each principle is broken down with clear explanations, highlighting limitations, and practical code examples to bridge the gap between theory and application, making this a useful reference for anyone preparing for Low Level Design (LLD) interviews or looking to strengthen their software design fundamentals.
+
 # What are Principles ?
 
 > **Principles -** Principles are rules , values and ethics that serves as the foundation for a system of belief or behaviour.
