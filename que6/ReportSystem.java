@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 interface Exporter{
-    public void export();
+    void export();
 }
 
 abstract class ReportGenerator{
@@ -29,7 +29,7 @@ class ExcelExporter implements Exporter{
 }
 
 class ExporterCache{
-    public static final Map<String,Exporter> cache = new HashMap<String,Exporter>();
+    private static final Map<String,Exporter> cache = new HashMap<>();
     public static Exporter getExporter(String type, Supplier<Exporter>supplier){
         return cache.computeIfAbsent(type.toLowerCase(), key -> supplier.get());
     }
@@ -50,11 +50,11 @@ class ExcelGenerator extends ReportGenerator{
 /// doubt at application level
 class TypeFactory{
     public  static ReportGenerator getExporter(String type){
-        switch (type.toLowerCase()){
-            case "pdf": return new PDFGenerator();
-            case "excel": return new ExcelGenerator();
-            default: throw new RuntimeException("Unsupported type: " + type);
-        }
+        return switch (type.toLowerCase()) {
+            case "pdf" -> new PDFGenerator();
+            case "excel" -> new ExcelGenerator();
+            default -> throw new RuntimeException("Unsupported type: " + type);
+        };
     }
 }
 

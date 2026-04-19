@@ -82,12 +82,12 @@ class StripeEcosystem implements Ecosystem{
 
 class Application{
     private final Ecosystem ecosystem;
-    private Processor processor;
+
     public Application(Ecosystem ecosystem) {
         this.ecosystem = ecosystem;
     }
     public void transaction() {
-        processor = ecosystem.createProcessor();
+        Processor processor = ecosystem.createProcessor();
         boolean success = processor.process();
         if(success) {
             Invoice invoice = ecosystem.createInvoice();

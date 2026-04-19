@@ -57,8 +57,8 @@ class DarkFactory implements UIFactory{
 }
 
 class Application{
-    public final Button button;
-    public final Checkbox checkbox;
+    private final Button button;
+    private final Checkbox checkbox;
     public Application(UIFactory factory){
         this.button = factory.createButton();
         this.checkbox = factory.createCheckbox();

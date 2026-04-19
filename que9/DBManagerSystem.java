@@ -110,5 +110,37 @@ class DIContainer{
     }
 }
 
+class Application{
+    public final DBFactory factory;
+    public Application(DBFactory Factory){
+        this.factory = Factory;
+    }
+
+    public void run(String query){
+        Connection conn = factory.createConnection();
+        QueryBuilder queryBuilder = factory.createQueryBuilder();
+        TransactionManager transactionManager = factory.createTransactionManager();
+        conn.connect();
+        transactionManager.begin();
+        try {
+            queryBuilder.build(query);
+            System.out.println("Executing: " + query);
+            transactionManager.commit();
+            System.out.println("Transaction committed successfully.");
+        } catch (Exception e) {
+            System.out.println("Transaction failed: " + e.getMessage());
+            transactionManager.rollback();
+            System.out.println("Transaction rolled back.");
+        } finally {
+            conn.disconnect();
+        }
+    }
+}
+
 public class DBManagerSystem {
+    public static void main(String[] args) {
+        String dbtype = System.getProperty("DATABASE_TYPE","sqlite");
+        DBFactory factory = DIContainer.resolve(dbtype);
+        Application app = new Application(factory);
+    }
 }

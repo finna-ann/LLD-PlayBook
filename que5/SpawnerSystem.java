@@ -1,11 +1,15 @@
 package Creational.Factory.que5;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 interface Enemy{
-    public void attack();
+    void attack();
 }
 
 interface EnemySpawner{
-    public Enemy spawner();
+    Enemy spawner();
 }
 
 class Goblin implements Enemy{
@@ -32,21 +36,37 @@ class DungeonSpawner implements EnemySpawner{
     }
 }
 
-class RandomSpawner{
-    public static Enemy spawnEnemy(){
-        EnemySpawner forestSpawner = new ForestSpawner();
-        EnemySpawner dungeonSpawner = new DungeonSpawner();
-        double randNum = Math.random();
-        Enemy enemy;
-        enemy = randNum>0.5 ? forestSpawner.spawner() : dungeonSpawner.spawner();
-        return enemy;
+class RandomSpawner implements EnemySpawner {
+
+    private static List<EnemySpawner> enemyPool = new ArrayList<>(List.of(
+            new ForestSpawner(),
+            new DungeonSpawner()
+    ));
+
+    @Override
+    public Enemy spawner() {
+        Random random = new Random();
+        return enemyPool.get(random.nextInt(enemyPool.size())).spawner();
     }
 }
 
+class SpawnerFactory {
+    public static EnemySpawner getSpawner() {
+        return new RandomSpawner();
+    }
+    public static EnemySpawner getSpawner(String type) {
+        return switch (type.toLowerCase()) {
+            case "forest" -> new ForestSpawner();
+            case "dungeon" -> new DungeonSpawner();
+            case "random" -> new RandomSpawner();
+            default -> throw new IllegalArgumentException("Unknown type: " + type);
+        };
+    }
+}
 
 public class SpawnerSystem {
     public static void main(String[] args) {
-        Enemy e1 = RandomSpawner.spawnEnemy();
-        e1.attack();
+        EnemySpawner spawn = SpawnerFactory.getSpawner();
+        spawn.spawner().attack();
     }
 }

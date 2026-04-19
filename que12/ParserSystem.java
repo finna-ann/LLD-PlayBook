@@ -57,9 +57,9 @@ class ParseDispatcher{
         registry.put(name.toLowerCase(), supplier);
     }
 
-    public ParseDispatcher() {
-        register("xml",  XMLDocumentParser::new);
-        register("json", JSONDocumentParser::new);
+    static {
+        registry.put("xml",  XMLDocumentParser::new);
+        registry.put("json", JSONDocumentParser::new);
     }
 
 
@@ -72,8 +72,7 @@ class ParseDispatcher{
                             "Registered:"+ registry.keySet()
             );
         }
-        DocumentParser dp = supplier.get();
-        Parser parser = dp.createParser();
+        Parser parser = supplier.get().createParser();
         parser.parse(filepath);
     }
 }
