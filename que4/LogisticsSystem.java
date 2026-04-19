@@ -5,6 +5,11 @@ interface Transport{
 }
 abstract class Logistic{
     abstract public Transport createTransport();
+
+    public void planDelivery(){
+        Transport t = createTransport();
+        t.deliver();
+    }
 }
 
 class Truck implements Transport{
@@ -45,5 +50,6 @@ class LogisticFactory{
 public class LogisticsSystem {
     public static void main(String[] args) {
         Logistic l1 = LogisticFactory.chooseTransport("road");
+        l1.planDelivery();
     }
 }

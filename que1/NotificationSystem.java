@@ -38,7 +38,7 @@ class NotificationFactory {
 }
 
 
-public class NotifSystem{
+public class NotificationSystem{
     public static void main(String[] args) {
         Notification n1 = NotificationFactory.getNotification("email");
         n1.send();
