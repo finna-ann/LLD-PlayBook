@@ -40,8 +40,16 @@ class JSONDocumentParser extends DocumentParser {
     }
 }
 
+class ParserRegistry{
+    static void registerAll() {
+        ParseDispatcher.register("xml",  XMLDocumentParser::new);
+        ParseDispatcher.register("json", JSONDocumentParser::new);
+    }
+}
+
 class ParseDispatcher{
     private static final Map<String , Supplier<DocumentParser>>registry = new HashMap<>();
+    private static boolean initialized = false;
 
     private String extractExtension(String filePath) {
         if (filePath == null || !filePath.contains(".")) {
@@ -57,10 +65,15 @@ class ParseDispatcher{
         registry.put(name.toLowerCase(), supplier);
     }
 
-    static {
-        registry.put("xml",  XMLDocumentParser::new);
-        registry.put("json", JSONDocumentParser::new);
+
+
+    public ParseDispatcher() {
+        if (!initialized) {
+            ParserRegistry.registerAll();
+            initialized = true;
+        }
     }
+
 
 
     public void detectExt(String filepath){
