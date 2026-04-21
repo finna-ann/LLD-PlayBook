@@ -1,4 +1,7 @@
-# Builder 
+# Builder Design Pattern
+This repository contains curated questions and implementations for the Builder Design Pattern of Low Level Design (LLD). Each question is accompanied by a clean implementation along with the limitations and trade-offs of the approach, helping you go beyond textbook definitions and develop a practical, well-rounded understanding of when and how to apply the pattern effectively.
+
+# What is Builder Design Pattern? 
 
 The Builder is a creational design pattern that lets you construct complex objects step by step.
 It separates the construction of a complex object from its representation, and allows the same construction process to create different representations.
