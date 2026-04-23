@@ -60,19 +60,41 @@ class DirectorReport{
         this.builder = builder;
     }
     public Report buildReport(){
-        return builder.
-                setHeader("Header").
-                setBody("body").
-                setCharts("charts1","charts2").
-                setFooter("Footer").
-                setSummary("summary").
+        return new ReportBuilder().
+                setHeader(builder.header).
+                setBody(builder.body).
+                setCharts(builder.charts.toArray(new String[0])).
+                setFooter(builder.footer).
+                setSummary(builder.summary).
+                build();
+    }
+}
+
+class SummaryDirectorReport{
+    private ReportBuilder builder;
+    public SummaryDirectorReport(ReportBuilder builder){ this.builder = builder;}
+    public Report buildReport(){
+        return new ReportBuilder().
+                setHeader(builder.header).
+                setBody(builder.body).
+                setSummary(builder.summary).
                 build();
     }
 }
 
 public class ReportDirectorSystem {
     public static void main(String[] args) {
-        DirectorReport report = new DirectorReport(new ReportBuilder());
+        ReportBuilder builder = new ReportBuilder()
+                .setHeader("Q4 Financial Report")
+                .setBody("Revenue increased by 20% this quarter.")
+                .setCharts("Revenue Chart", "Expense Chart")
+                .setFooter("End of Report")
+                .setSummary("Overall growth is positive.");
+
+        DirectorReport report = new DirectorReport(builder);
         System.out.println(report.buildReport());
+
+        SummaryDirectorReport report1 = new SummaryDirectorReport(builder);
+        System.out.println(report1.buildReport());
     }
 }
