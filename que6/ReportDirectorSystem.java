@@ -6,11 +6,11 @@ import java.util.List;
 
 
 class Report{
-    private String header;
-    private String body;
-    private List<String> charts;
-    private String footer;
-    private String summary;
+    private final String header;
+    private final String body;
+    private final List<String> charts;
+    private final String footer;
+    private final String summary;
 
     Report(ReportBuilder builder){
         this.header = builder.header;
@@ -20,18 +20,16 @@ class Report{
         this.summary = builder.summary;
     }
 
-    public String toString(){
-        return
-                """
-               ===================================
-                 Header       : %s
-                 Body         : %s
-                 Charts       : %s
-                 Footer       : %s
-                 Summary      : %s
-               ===================================""".formatted(
-                        header, body, charts!=null? charts:"None", footer, summary
-                );
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("===================================\n");
+        if (header  != null)       sb.append("  Header  : ").append(header).append("\n");
+        if (summary != null)       sb.append("  Summary : ").append(summary).append("\n");
+        if (body    != null)       sb.append("  Body    : ").append(body).append("\n");
+        if (!charts.isEmpty())     sb.append("  Charts  : ").append(charts).append("\n");
+        if (footer  != null)       sb.append("  Footer  : ").append(footer).append("\n");
+        sb.append("===================================");
+        return sb.toString();
     }
 
 }
@@ -55,7 +53,7 @@ class ReportBuilder{
 }
 
 class DirectorReport{
-    private ReportBuilder builder;
+    private final ReportBuilder builder;
     public DirectorReport(ReportBuilder builder){
         this.builder = builder;
     }
@@ -71,7 +69,7 @@ class DirectorReport{
 }
 
 class SummaryDirectorReport{
-    private ReportBuilder builder;
+    private final ReportBuilder builder;
     public SummaryDirectorReport(ReportBuilder builder){ this.builder = builder;}
     public Report buildReport(){
         return new ReportBuilder().
