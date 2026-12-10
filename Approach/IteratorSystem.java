@@ -1,11 +1,11 @@
-package Behavioral.Iterators.Examples;
+package Behavioral.Iterators.Approach;
 
 interface TestIterator<T> {
     boolean hasNext();
     T next();
 }
 
-class MyList implements TestIterator<Integer>{
+class MyIterator implements TestIterator<Integer>{
     private int[] items;
     private int lastIndex;
     private int i;
@@ -14,6 +14,9 @@ class MyList implements TestIterator<Integer>{
         return i < lastIndex;
     }
     public Integer next(){
+
+        // can be used to perform some action before accessing next element
+
         if(hasNext()){
             i++;
             return items[i];
