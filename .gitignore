@@ -1,0 +1,28 @@
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Compiled and packaged
+*.class
+*.jar
+*.war
+
+# Maven / Gradle
+target/
+build/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Logs and secrets
+*.log
+hs_err_pid*
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
