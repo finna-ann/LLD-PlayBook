@@ -1,4 +1,4 @@
-package Behavioral.Iterators.Approach;
+package Behavioral.Iterator.Approach;
 
 interface TestIterator<T> {
     boolean hasNext();
@@ -26,4 +26,7 @@ class MyIterator implements TestIterator<Integer>{
 }
 
 public class IteratorSystem {
+    public static void main(String[] args) {
+
+    }
 }
